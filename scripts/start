@@ -1,0 +1,8 @@
+#!/bin/sh
+./nir &
+a=$!
+web/node_modules/.bin/next start web -H 127.0.0.1 &
+b=$!
+trap 'kill $a $b' EXIT
+trap 'exit' INT TERM
+wait

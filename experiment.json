@@ -1,0 +1,91 @@
+{
+  "protocol": "nir2-1.0",
+  "seed": 231903,
+  "methods": [
+    "A",
+    "B",
+    "C"
+  ],
+  "coreClients": [
+    2
+  ],
+  "extensionClients": [
+    5,
+    10
+  ],
+  "maxAddedOneWayMs": [
+    0,
+    50,
+    100,
+    200,
+    500
+  ],
+  "repeats": 5,
+  "calibrationProbes": 12,
+  "snapshotMs": 1000,
+  "controlMs": 100,
+  "samplingMs": 50,
+  "gridMs": 100,
+  "nearestToleranceMs": 30,
+  "maxMissingFraction": 0.05,
+  "deadbandMs": 50,
+  "hardSeekMs": 250,
+  "gainPerSec": 0.5,
+  "maxRateDelta": 0.05,
+  "settledMs": 100,
+  "holdMs": 1000,
+  "videoDurationSec": 60,
+  "trialSec": 36,
+  "commands": [
+    {
+      "sec": 0,
+      "action": "play"
+    },
+    {
+      "sec": 10,
+      "action": "seek",
+      "toSec": 20
+    },
+    {
+      "sec": 20,
+      "action": "pause"
+    },
+    {
+      "sec": 23,
+      "action": "play"
+    }
+  ],
+  "disturbance": {
+    "sec": 28,
+    "client": "last",
+    "relativeSeekMs": -180
+  },
+  "steadyWindowsSec": [
+    [
+      2,
+      10
+    ],
+    [
+      12,
+      20
+    ],
+    [
+      25,
+      28
+    ],
+    [
+      28,
+      36
+    ]
+  ],
+  "recoveryWindowSec": [
+    28,
+    36
+  ],
+  "baselineRecoverySec": [
+    27,
+    28
+  ],
+  "minClockProbes": 8,
+  "maxMeasurementRttMs": 20
+}

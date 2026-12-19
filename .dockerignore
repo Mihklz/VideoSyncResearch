@@ -1,0 +1,6 @@
+web/node_modules
+web/.next
+artifacts
+.venv
+report
+*.zip

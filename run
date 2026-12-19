@@ -1,0 +1,35 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export NEXT_TELEMETRY_DISABLED=1
+case "$1" in
+install)
+python3 protocol_check.py
+(cd server && go mod download)
+(cd web && npm ci)
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements.txt
+sh scripts/video
+./run build;;
+build)
+(cd server && go build -o ../nir)
+(cd web && node_modules/.bin/next build);;
+demo) exec sh scripts/start;;
+stand) export BENCH=1; exec sh scripts/start;;
+test)
+python3 protocol_check.py
+(cd server && go test -race ./...)
+node web/check.cjs
+python3 analysis/test.py
+(cd web && node_modules/.bin/tsc --noEmit && node_modules/.bin/prettier --check app model.ts player.ts)
+docker compose config -q;;
+smoke|pilot|core|all)
+python3 analysis/validate.py
+mkdir -p artifacts/{screenshots,tests,plan,pilot,raw}
+if [[ "$1" == core || "$1" == all ]];then python3 scripts/freeze.py;fi
+cp experiment.json plan.csv artifacts/plan/
+node bench/run.cjs "$1";;
+analysis) python3 analysis/summary.py; .venv/bin/python analysis/fig.py;;
+pack) ./run analysis; python3 scripts/pack.py;;
+*) exit 2;;
+esac

@@ -1,0 +1,11 @@
+web/node_modules
+web/.next
+*.tsbuildinfo
+__pycache__
+.venv
+video.webm
+artifacts
+nir
+*.zip
+.lint
+.lint
